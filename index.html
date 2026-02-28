@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Daily Life Helper</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Abstract Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-leaf logo-icon"></i>
+                SmartHelper
+            </a>
+
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="services">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Nearby Services</span>
+                </a>
+                <a href="#" class="nav-item" data-view="medicine">
+                    <i class="fa-solid fa-pills"></i>
+                    <span>Medicine Reminders</span>
+                </a>
+                <a href="#" class="nav-item" data-view="bills">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span>Bill Tracker</span>
+                </a>
+                <a href="#" class="nav-item" data-view="docs">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Secure Docs</span>
+                </a>
+                <a href="#" class="nav-item" data-view="about">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span>Profile & About</span>
+                </a>
+            </nav>
+
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fa-solid fa-moon"></i>
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Topbar for Sign In -->
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem; width: 100%;">
+                <button class="btn"
+                    style="width: auto; padding: 0.6rem 1.5rem; border-radius: 20px; box-shadow: var(--shadow-sm);"><i
+                        class="fa-solid fa-user"></i> Sign In / Register</button>
+            </div>
+
+            <!-- Header area -->
+            <header class="header">
+                <div class="greeting">
+                    <h1 id="greetingText">Good Morning, Guest 👋</h1>
+                    <p>Here is your daily activity summary.</p>
+                </div>
+
+                <div class="ai-suggestion-box">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span id="aiSuggestion">AI Suggestion: Pay your electricity bill, it's due in 3 days.</span>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-section active">
+                <div class="dashboard-grid">
+                    <!-- Nearby Services -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon icon-services">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Find Nearby Services</h3>
+                        <p class="card-desc">Plumbers, Electricians, Doctors instantly.</p>
+                        <button class="btn" onclick="openSection('services')">Find Now</button>
+                    </div>
+
+                    <!-- Medicine -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon icon-medicine">
+                                <i class="fa-solid fa-capsules"></i>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Medicine Schedule</h3>
+                        <p class="card-desc">2 medicines remaining for today.</p>
+                        <button class="btn" onclick="openSection('medicine')">View Schedule</button>
+                    </div>
+
+                    <!-- Bills -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon icon-bills">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Pending Bills</h3>
+                        <p class="card-desc">Electricity Bill: Rs 4,500 due on 30th.</p>
+                        <button class="btn" onclick="openSection('bills')">Manage Bills</button>
+                    </div>
+
+                    <!-- Docs -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon icon-docs">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Important Docs</h3>
+                        <p class="card-desc">Keep your CNIC, Passport always safe.</p>
+                        <button class="btn" onclick="openSection('docs')">Access Docs</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services View -->
+            <section id="services" class="view-section">
+                <div class="section-header">
+                    <h2>Nearby Services</h2>
+                    <p>Select a category to view professionals near you on the map.</p>
+                </div>
+
+                <div class="service-list">
+                    <div class="service-chip active"><i class="fa-solid fa-screwdriver-wrench"></i> Electrician</div>
+                    <div class="service-chip"><i class="fa-solid fa-wrench"></i> Plumber</div>
+                    <div class="service-chip"><i class="fa-solid fa-stethoscope"></i> Doctor</div>
+                    <div class="service-chip"><i class="fa-solid fa-car"></i> Mechanic</div>
+                    <div class="service-chip"><i class="fa-solid fa-gas-pump"></i> Petrol Pump</div>
+                    <div class="service-chip"><i class="fa-solid fa-utensils"></i> Restaurant</div>
+                </div>
+
+                <div class="map-container">
+                    <!-- Map placeholder (Google maps or Leaflet can be embedded here) -->
+                    <div class="map-placeholder"></div>
+                    <div class="map-overlay" id="mapOverlay">
+                        <i class="fa-solid fa-map-location-dot fa-3x mb-3 text-primary"></i>
+                        <h3>Interactive Map</h3>
+                        <p>Allow location access to find precise nearby services or enter your location manually.</p>
+                        <div class="input-group"
+                            style="width: 80%; max-width: 400px; margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center;">
+                            <input type="text" id="manualLocation" class="form-control"
+                                placeholder="Enter your city or area (e.g. Lahore, Saddar)">
+                            <button class="btn" onclick="useManualLocation()" style="width: auto;"><i
+                                    class="fa-solid fa-search"></i></button>
+                        </div>
+                        <p class="text-muted" style="margin: 0.5rem 0; font-size: 0.8rem;">--- OR ---</p>
+                        <button class="btn mt-3" style="width: auto;" onclick="enableLocation()">Enable Auto
+                            Location</button>
+                    </div>
+                </div>
+
+                <!-- Added Profiles Container -->
+                <div class="profiles-container mt-4" id="profilesContainer" style="display: none;">
+                    <h3 style="margin-bottom: 1rem;">Available Service Providers</h3>
+                    <div class="dashboard-grid" id="profilesGrid">
+                        <!-- Profiles injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Medicine View -->
+            <section id="medicine" class="view-section">
+                <div class="section-header">
+                    <h2>Medicine Reminders</h2>
+                    <p>Never miss a dose. We'll remind you automatically.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3 class="card-title">Add New Medicine</h3>
+                        <form id="medicineForm">
+                            <div class="input-group">
+                                <label>Medicine Name</label>
+                                <input type="text" class="form-control" placeholder="E.g., Panadol">
+                            </div>
+                            <div class="input-group">
+                                <label>Time to take</label>
+                                <input type="time" class="form-control">
+                            </div>
+                            <button type="button" class="btn"
+                                onclick="this.innerText='Added Successfully!'; setTimeout(()=>this.innerText='Add Medicine', 2000);">Add
+                                Medicine</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">Today's Schedule</h3>
+                        <div class="list-item">
+                            <div class="list-item-info">
+                                <div class="list-item-icon"><i class="fa-solid fa-capsules"></i></div>
+                                <div>
+                                    <div class="list-item-title">Vitamin C</div>
+                                    <div class="list-item-subtitle">08:00 AM (Taken)</div>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-check text-success" style="color: #10b981;"></i>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-item-info">
+                                <div class="list-item-icon"><i class="fa-solid fa-tablets"></i></div>
+                                <div>
+                                    <div class="list-item-title">Blood Pressure Med</div>
+                                    <div class="list-item-subtitle">08:00 PM (Upcoming)</div>
+                                </div>
+                            </div>
+                            <i class="fa-regular fa-clock text-warning" style="color: #f59e0b;"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bills View -->
+            <section id="bills" class="view-section">
+                <div class="section-header">
+                    <h2>Bill Tracker</h2>
+                    <p>Keep track of due dates and avoid late fees.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3 class="card-title">Add New Bill</h3>
+                        <form>
+                            <div class="input-group">
+                                <label>Bill Type</label>
+                                <select class="form-control">
+                                    <option>Electricity</option>
+                                    <option>Gas</option>
+                                    <option>Water</option>
+                                    <option>Internet</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Due Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="input-group">
+                                <label>Amount (Rs)</label>
+                                <input type="number" class="form-control" placeholder="E.g., 2000">
+                            </div>
+                            <button type="button" class="btn"
+                                onclick="this.innerText='Bill Added!'; setTimeout(()=>this.innerText='Save Bill', 2000);">Save
+                                Bill</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">Upcoming Dues</h3>
+                        <div class="list-item" style="border-left: 4px solid #f43f5e;">
+                            <div class="list-item-info">
+                                <div class="list-item-icon" style="background: rgba(244, 63, 94, 0.1); color: #f43f5e;">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <div class="list-item-title">Electricity Bill</div>
+                                    <div class="list-item-subtitle">Rs 4,500 due in 3 days</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-item" style="border-left: 4px solid #10b981;">
+                            <div class="list-item-info">
+                                <div class="list-item-icon"
+                                    style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i
+                                        class="fa-solid fa-wifi"></i></div>
+                                <div>
+                                    <div class="list-item-title">Internet Bill</div>
+                                    <div class="list-item-subtitle">Paid on time</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Secure Docs View -->
+            <section id="docs" class="view-section">
+                <div class="section-header">
+                    <h2>Secure Documents</h2>
+                    <p>Store your CNIC, Passport, and important certificates securely.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card" style="grid-column: span 2;">
+                        <div class="upload-zone" onclick="alert('File upload window would open here.')">
+                            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                            <h3>Drag & Drop Files Here</h3>
+                            <p class="text-muted mt-2">or click to browse from your device</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="list-item">
+                            <div class="list-item-info">
+                                <div class="list-item-icon"
+                                    style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;"><i
+                                        class="fa-solid fa-id-card"></i></div>
+                                <div>
+                                    <div class="list-item-title">CNIC Copy.pdf</div>
+                                    <div class="list-item-subtitle">Uploaded 2 days ago</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" style="width: auto; padding: 0.5rem;"><i
+                                    class="fa-solid fa-download"></i></button>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-item-info">
+                                <div class="list-item-icon"
+                                    style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i
+                                        class="fa-solid fa-file-pdf"></i></div>
+                                <div>
+                                    <div class="list-item-title">Property Papers.pdf</div>
+                                    <div class="list-item-subtitle">Uploaded last month</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" style="width: auto; padding: 0.5rem;"><i
+                                    class="fa-solid fa-download"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About View -->
+            <section id="about" class="view-section">
+                <div class="section-header">
+                    <h2>Profile & About</h2>
+                    <p>Manage your account settings and learn more about SmartHelper.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- User Profile Card -->
+                    <div class="card" style="grid-column: 1 / -1;">
+                        <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
+                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=150&h=150"
+                                alt="User"
+                                style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color);">
+                            <div>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Guest
+                                    User</h3>
+                                <p style="color: var(--text-muted); margin-bottom: 1rem;"><i
+                                        class="fa-solid fa-envelope" style="margin-right: 0.5rem;"></i>
+                                    guest@example.com <span style="margin: 0 10px;">|</span> <i
+                                        class="fa-solid fa-phone" style="margin-right: 0.5rem;"></i> +92 300 1234567</p>
+                                <button class="btn" style="width: auto;"><i class="fa-solid fa-pen-to-square"></i> Edit
+                                    Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Info Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #4f46e5, #ec4899);">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </div>
+                        </div>
+                        <h3 class="card-title">About SmartHelper</h3>
+                        <p class="card-desc">Your ultimate daily companion to manage tasks, track bills, find nearby
+                            essential services, and keep your health in check. Built with modern web technologies for a
+                            smooth, app-like experience.</p>
+                        <ul
+                            style="list-style: none; padding: 0; margin-top: 1rem; color: var(--text-main); font-weight: 500; font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><i class="fa-solid fa-code-branch"
+                                    style="color: var(--primary-color); width: 24px;"></i> Version 1.0.0</li>
+                            <li><i class="fa-solid fa-shield-halved"
+                                    style="color: var(--primary-color); width: 24px;"></i> Privacy Policy</li>
+                            <li><i class="fa-solid fa-file-contract"
+                                    style="color: var(--primary-color); width: 24px;"></i> Terms of Service</li>
+                        </ul>
+                    </div>
+
+                    <!-- Settings Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #64748b, #94a3b8);">
+                                <i class="fa-solid fa-gear"></i>
+                            </div>
+                        </div>
+                        <h3 class="card-title" style="margin-bottom: 1.5rem;">Preferences</h3>
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                            <div>
+                                <h4 style="color: var(--text-main); font-size: 1rem; font-weight: 600;">Push
+                                    Notifications</h4>
+                                <p style="color: var(--text-muted); font-size: 0.85rem;">Alerts for bills and medicines.
+                                </p>
+                            </div>
+                            <div
+                                style="width: 44px; height: 24px; background: var(--success-color); border-radius: 12px; position: relative; cursor: pointer;">
+                                <div
+                                    style="width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px; box-shadow: var(--shadow-sm);">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                            <div>
+                                <h4 style="color: var(--text-main); font-size: 1rem; font-weight: 600;">Location
+                                    Services</h4>
+                                <p style="color: var(--text-muted); font-size: 0.85rem;">Allow auto-fetch for nearby
+                                    places.</p>
+                            </div>
+                            <div
+                                style="width: 44px; height: 24px; background: var(--success-color); border-radius: 12px; position: relative; cursor: pointer;">
+                                <div
+                                    style="width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px; box-shadow: var(--shadow-sm);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- App Footer -->
+            <footer class="app-footer">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>Explore</h4>
+                        <a href="#" onclick="document.querySelector('[data-view=\'dashboard\']').click()">Dashboard</a>
+                        <a href="#" onclick="document.querySelector('[data-view=\'services\']').click()">Nearby
+                            Services</a>
+                        <a href="#" onclick="document.querySelector('[data-view=\'medicine\']').click()">Medicine
+                            Reminders</a>
+                        <a href="#" onclick="document.querySelector('[data-view=\'bills\']').click()">Bill Tracker</a>
+                        <a href="#" onclick="document.querySelector('[data-view=\'docs\']').click()">Secure Docs</a>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Help Center</h4>
+                        <a href="#" onclick="document.querySelector('[data-view=\'about\']').click()">My Account</a>
+                        <a href="#">Track Request</a>
+                        <a href="#">Write To Us</a>
+                        <a href="#">Contact Info</a>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Company Info</h4>
+                        <a href="#" onclick="document.querySelector('[data-view=\'about\']').click()">About
+                            SmartHelper</a>
+                        <a href="#">SmartHelper Worldwide</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>My Account</h4>
+                        <a href="#">Sign In</a>
+                        <a href="#" onclick="document.querySelector('[data-view=\'about\']').click()">Profile
+                            Settings</a>
+                    </div>
+
+                    <div class="footer-col" style="flex: 1; min-width: 200px;">
+                        <h4>Follow Us</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram" style="color: #e4405f;"></i></a>
+                            <a href="#"><i class="fa-brands fa-youtube" style="color: #ff0000;"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin" style="color: #0a66c2;"></i></a>
+                            <a href="#"><i class="fa-brands fa-twitter" style="color: #1da1f2;"></i></a>
+                        </div>
+                        <h4 style="margin-top: 1.5rem;">We Accept</h4>
+                        <div
+                            style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; color: var(--text-muted);">
+                            <span
+                                style="background: #00874e; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: bold; letter-spacing: 0.5px;">Easypaisa</span>
+                            <span
+                                style="background: #ed1c24; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: bold; letter-spacing: 0.5px;">JazzCash</span>
+                            <span
+                                style="background: #ff6f61; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: bold; letter-spacing: 0.5px;">SadaPay</span>
+                            <i class="fa-brands fa-cc-visa" style="font-size: 1.5rem;"></i>
+                            <i class="fa-brands fa-cc-mastercard" style="font-size: 1.5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    &copy; 2024 Smart Daily Life Helper. All Rights Reserved.
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
